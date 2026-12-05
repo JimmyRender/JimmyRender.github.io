@@ -98,9 +98,33 @@ footer a:hover{color:#fff}
  body{padding-bottom:calc(66px + env(safe-area-inset-bottom))}
  #ncta,#sopen2{display:none!important}
 }
+
+/* square grid texture: loader (all screens) + page background on phones */
+#loader::before,#gridtex{content:"";position:absolute;inset:0;pointer-events:none;
+ background:radial-gradient(55% 40% at 25% 30%,rgba(150,35,28,.32),transparent 70%),radial-gradient(50% 40% at 78% 72%,rgba(120,28,22,.26),transparent 70%),rgba(255,255,255,.04);
+ -webkit-mask-image:url("data:image/svg+xml,%3Csvg width='4' height='4' xmlns='http://www.w3.org/2000/svg'%3E%3Crect width='3' height='3' fill='%23ffffff'/%3E%3C/svg%3E");mask-image:url("data:image/svg+xml,%3Csvg width='4' height='4' xmlns='http://www.w3.org/2000/svg'%3E%3Crect width='3' height='3' fill='%23ffffff'/%3E%3C/svg%3E");-webkit-mask-size:4px 4px;mask-size:4px 4px}
+#loader .in{position:relative;z-index:1}
+#gridtex{display:block;position:fixed;z-index:-1}
+@media(max-width:768px){
+ #loader .name{font-size:1.9rem;margin-bottom:.9rem}
+ #loader .lt{font-size:.8rem;letter-spacing:.3em}
+}
+
+/* scrollbar: black track with grid, liquid-glass thumb */
+html{scrollbar-color:rgba(255,255,255,.28) #000}
+@supports selector(::-webkit-scrollbar){html{scrollbar-color:auto}}
+::-webkit-scrollbar{width:14px;height:14px}
+::-webkit-scrollbar-track{background:#000 url("data:image/svg+xml,%3Csvg width='4' height='4' xmlns='http://www.w3.org/2000/svg'%3E%3Crect width='3' height='3' fill='%23ffffff' fill-opacity='0.07'/%3E%3C/svg%3E") 0 0/4px 4px;border-left:1px solid rgba(255,255,255,.06)}
+::-webkit-scrollbar-thumb{border-radius:20px;border:2px solid transparent;background-clip:padding-box;
+ background-color:rgba(255,255,255,.06);
+ background-image:linear-gradient(90deg,rgba(255,255,255,.22) 0%,rgba(255,255,255,.06) 25%,rgba(255,255,255,0) 45%,rgba(255,255,255,0) 60%,rgba(255,255,255,.05) 80%,rgba(255,255,255,.16) 100%),linear-gradient(180deg,rgba(255,255,255,.16) 0%,rgba(255,255,255,0) 12%,rgba(255,255,255,0) 88%,rgba(255,255,255,.1) 100%);
+ box-shadow:inset 0 0 6px rgba(255,255,255,.08)}
+::-webkit-scrollbar-thumb:hover{background-color:rgba(255,255,255,.1);box-shadow:inset 0 0 8px rgba(255,255,255,.14)}
+::-webkit-scrollbar-corner{background:#000}
 </style>
 </head>
 <body>
+<div id="gridtex"></div>
 <div id="loader"><div class="in"><span class="name">JIMMY.RENDER</span><span class="lt">Loading<span class="dots"></span></span></div></div>
 
 <header>
@@ -129,7 +153,7 @@ footer a:hover{color:#fff}
 </div>
 
 <section id="digitals">
- <div class="head wrap"><div class="k">AI-enhanced &middot; From real Sony photos</div><h2>Digitals</h2><p>Photos taken on a Sony camera, then given a studio background and lighting with AI tools. Front, three-quarter, profile and full body.</p></div>
+ <div class="head wrap"><div class="k">AI-enhanced &middot; From real Sony photos</div><h2>Digitals</h2><p>Photos taken on a Sony camera, then given a studio background and lighting with AI tools. Front, three-quarter and profile.</p></div>
  <div class="grid" id="real-all"></div>
 </section>
 
@@ -150,10 +174,10 @@ footer a:hover{color:#fff}
 
 <script>
 {
-const R={real:[0.7483, 0.5647, 0.7483, 0.6667, 0.6667, 0.6667, 0.7483, 0.7483, 0.5647, 0.7483, 0.6667, 0.5647, 0.6667, 0.5647, 0.5647, 0.5647],ai:[0.5625, 0.7583, 0.5625, 0.5625, 0.5625, 0.6669, 0.5581, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.7778]};
+const R={real:[0.7483, 0.5647, 0.7483, 0.6667, 0.6667, 0.6667, 0.7483, 0.7483, 0.5647, 0.7483, 0.6667, 0.5647, 0.6667],ai:[0.5625, 0.7583, 0.5625, 0.5625, 0.5625, 0.6669, 0.5581, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.7778]};
 const G={real:R.real.map((_,i)=>`work/model/real/${String(i+1).padStart(2,'0')}.jpg`),
          ai:R.ai.map((_,i)=>`work/model/ai/${String(i+1).padStart(2,'0')}.jpg`)};
-const GR=[['Headshots',0,5],['Half body',5,13],['Full body',13,16]],SEPR=0.2;
+const GR=[['Headshots',0,5],['Half body',5,13]],SEPR=0.2;
 R.mix=[];const SEP=[];let mixHTML='';
 GR.forEach(([lab,a,b])=>{R.mix.push(SEPR);SEP.push(1);mixHTML+=`<div class="sep"><span>${lab}</span></div>`;
  for(let i=a;i<b;i++){R.mix.push(R.real[i]);SEP.push(0);mixHTML+=`<img src="${G.real[i]}" alt="Jimmy Render digital, AI-enhanced" loading="lazy" data-g="real" data-i="${i}">`}});
