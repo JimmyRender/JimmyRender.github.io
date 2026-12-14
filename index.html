@@ -390,7 +390,7 @@ blockquote,q,.quote,.hang{display:block;text-indent:-.42em}
 .hero.vok video#herov{opacity:.8}
 .hero.vok .hero-fb{opacity:0}
 .mason video[data-lv]{cursor:zoom-in}
-@media(max-width:768px){.hero .hero-fb{object-position:26% center}}
+@media(max-width:768px){.hero .hero-fb{object-position:center center}}
 
 /* brand type: Rosan for display, Montserrat for everything else */
 @font-face{font-family:"Rosan";src:url("fonts/Rosan.woff2") format("woff2");font-weight:400;font-style:normal;font-display:swap}
@@ -414,6 +414,7 @@ h1 *,h2 *,h3 *{font-family:inherit!important}
  .bni span{bottom:11px!important;color:rgba(255,255,255,.6);transition:color .3s}
  .bni.on span{color:#fff}
  body{padding-bottom:calc(90px + env(safe-area-inset-bottom))!important}
+ .pcap{padding-bottom:calc(122px + env(safe-area-inset-bottom))!important}
 }
 </style>
 <script type="module" src="https://cdn.jsdelivr.net/npm/@google/model-viewer@3.4.0/dist/model-viewer.min.js"></script>
@@ -651,7 +652,7 @@ h1 *,h2 *,h3 *{font-family:inherit!important}
 </nav>
 
 <header class="hero" id="top">
- <img class="hero-fb" src="hero-cover.jpg" alt="" fetchpriority="high" decoding="async">
+ <picture><source media="(max-width:768px)" srcset="hero-m-cover.jpg"><img class="hero-fb" src="hero-cover.jpg" alt="" fetchpriority="high" decoding="async"></picture>
  <video id="herov" autoplay muted loop playsinline><source src="hero.mp4" type="video/mp4"></video><script>if(matchMedia("(max-width:768px)").matches){const v=document.getElementById("herov");v.querySelector("source").src="hero-m.mp4";v.load();}{const v=document.getElementById("herov"),h=v.closest(".hero"),ok=()=>h.classList.add("vok");v.addEventListener("playing",ok,{once:true});if(v.readyState>2&&!v.paused)ok();}</script>
  <div class="pcap">
   <div class="pk">VFX Artist &amp; Filmmaker</div>
