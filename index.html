@@ -24,7 +24,7 @@
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"ProfilePage","name":"Jimmy Render — Worth Remembering","url":"https://jimmyrender.com/","primaryImageOfPage":{"@type":"ImageObject","url":"https://jimmyrender.com/preview.jpg"},"mainEntity":{"@type":"Person","name":"Jimmy Render","alternateName":"Ahmed Gamal","jobTitle":"VFX Artist & Filmmaker","slogan":"Worth Remembering","image":"https://jimmyrender.com/preview.jpg","url":"https://jimmyrender.com/","address":{"@type":"PostalAddress","addressLocality":"Cairo","addressCountry":"EG"}}}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 <link rel="preload" href="fonts/Rosan.woff2" as="font" type="font/woff2" crossorigin>
 <style>
 :root{--red:#E50914;--bg:#070707;--panel:#111;--line:#222;--text:#f2f2f2;--muted:#9a9a9a}
@@ -392,9 +392,9 @@ blockquote,q,.quote,.hang{display:block;text-indent:-.42em}
 .mason video[data-lv]{cursor:zoom-in}
 @media(max-width:768px){.hero .hero-fb{object-position:center center}}
 
-/* brand type: Rosan for display, Montserrat for everything else */
+/* brand type: Rosan for display, Inter for everything else */
 @font-face{font-family:"Rosan";src:url("fonts/Rosan.woff2") format("woff2");font-weight:400;font-style:normal;font-display:swap}
-:root{--display:"Rosan",Georgia,"Times New Roman",serif;--sans:"Montserrat",system-ui,-apple-system,"Segoe UI",Arial,sans-serif}
+:root{--display:"Rosan",Georgia,"Times New Roman",serif;--sans:"Inter","Helvetica Neue",system-ui,-apple-system,"Segoe UI",Arial,sans-serif}
 html body,body *,button,input,textarea,select{font-family:var(--sans)!important}
 h1,h2,h3,.serif,.pn,#nlogo,.brand,.logo{font-family:var(--display)!important;font-weight:400!important;font-synthesis:none}
 h1 *,h2 *,h3 *{font-family:inherit!important}
@@ -433,6 +433,9 @@ h1 *,h2 *,h3 *{font-family:inherit!important}
  #contact{padding-top:48px!important;padding-bottom:40px!important}
  .socials{margin-top:28px!important}
 }
+
+/* footer copyright notice */
+footer .legal{display:block;max-width:60rem;margin:.9rem auto 0;color:#8a8a8a;line-height:1.7;text-transform:none;letter-spacing:.02em}
 </style>
 <script type="module" src="https://cdn.jsdelivr.net/npm/@google/model-viewer@3.4.0/dist/model-viewer.min.js"></script>
 </head>
@@ -826,9 +829,9 @@ h1 *,h2 *,h3 *{font-family:inherit!important}
    <div class="chead"><h3 class="serif">Pixel Printing Services</h3><span class="tag r">Client</span></div>
    <p class="pdesc">Printing shop in Assiut. Monthly social media content, product visuals and reels.</p>
    <div class="grp"><div class="glabel">Social campaign &amp; product visuals</div>
-    <div class="gwrap"><video class="bigv" src="work/pixel/all/03.mp4" poster="work/pixel/all/03-poster.jpg" width="720" height="1280" style="aspect-ratio:720/1280" muted loop playsinline controls autoplay></video>
+    <div class="gwrap"><video class="bigv" src="work/pixel/all/22.mp4" poster="work/pixel/all/22-poster.jpg" width="720" height="1280" style="aspect-ratio:720/1280" muted loop playsinline controls autoplay></video>
     <div class="mason">
-     <video src="work/pixel/all/22.mp4" poster="work/pixel/all/22-poster.jpg" width="720" height="1280" muted loop playsinline preload="none" data-lv aria-label="Pixel Printing reel"></video>
+     <video src="work/pixel/all/03.mp4" poster="work/pixel/all/03-poster.jpg" width="720" height="1280" muted loop playsinline preload="none" data-lv aria-label="Pixel Printing reel"></video>
      <img src="work/pixel/all/23.jpg" width="900" height="1125" alt="Pixel Printing passport photos" data-img loading="lazy">
      <img src="work/pixel/all/01.jpg" width="900" height="1125" alt="Pixel Printing work" data-img loading="lazy">
      <img src="work/pixel/all/02.jpg" width="900" height="1125" alt="Pixel Printing work" data-img loading="lazy">
@@ -982,7 +985,7 @@ h1 *,h2 *,h3 *{font-family:inherit!important}
  </div>
 </section>
 
-<footer>© 2026 Jimmy Render. All work shown is my own. Brand pieces marked “Spec” are self-initiated and not commissioned by the brands.</footer>
+<footer>© 2026 Jimmy Render. All work shown is my own. Brand pieces marked “Spec” are self-initiated and not commissioned by the brands.<span class="legal">All photos and videos on this site are my original work and are protected by copyright. Copying, downloading, re-uploading or using any of them without my written permission is prohibited and will be met with a copyright claim and legal action.</span></footer>
 
 <div id="fsv"><div class="bg"><span>JIMMY<br>RENDER</span></div><button class="x" aria-label="Close">×</button><img alt=""><div class="bar"><button class="pv">Prev</button><span class="cnt">1 / 1</span><button class="nx">Next</button></div></div>
 <div id="srch"><div class="in"><div class="row"><div class="field"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg><input id="sin" type="text" placeholder="Search projects and clients..." autocomplete="off"></div><button class="cancel" id="sclose">Cancel</button></div><div id="sres"></div></div></div>
