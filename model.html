@@ -20,8 +20,7 @@
 <meta name="googlebot" content="max-image-preview:large">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-<link rel="preload" href="fonts/Rosan.woff2" as="font" type="font/woff2" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
 <style>
 :root{--red:#E50914;--line:rgba(255,255,255,.1);--muted:#8a8a8a}
 *{box-sizing:border-box;margin:0;padding:0}
@@ -146,13 +145,6 @@ body{hanging-punctuation:first allow-end last}
 blockquote,q,.quote,.hang{display:block;text-indent:-.42em}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
 
-/* brand type: Rosan for display, Montserrat for everything else */
-@font-face{font-family:"Rosan";src:url("fonts/Rosan.woff2") format("woff2");font-weight:400;font-style:normal;font-display:swap}
-:root{--display:"Rosan",Georgia,"Times New Roman",serif;--sans:"Montserrat",system-ui,-apple-system,"Segoe UI",Arial,sans-serif}
-html body,body *,button,input,textarea,select{font-family:var(--sans)!important}
-h1,h2,h3,.serif,.pn,#nlogo,.brand,.logo{font-family:var(--display)!important;font-weight:400!important;font-synthesis:none}
-h1 *,h2 *,h3 *{font-family:inherit!important}
-
 /* phone bottom bar: floating capsule */
 @media(max-width:768px){
  #bnav{left:14px!important;right:14px!important;bottom:calc(12px + env(safe-area-inset-bottom))!important;height:62px!important;border-radius:999px;
@@ -206,7 +198,7 @@ h1 *,h2 *,h3 *{font-family:inherit!important}
 </section>
 
 <section id="concepts">
- <div class="head wrap"><div class="k">Creative work</div><h2>AI concepts</h2><p>Campaign ideas I created using my own likeness, to show the kind of ads I can star in and produce.</p><span class="ai-note">AI-generated &mdash; not real photographs</span></div>
+ <div class="head wrap"><div class="k">Creative work</div><h2>AI concepts</h2><p>Campaign ideas I created using my own likeness, to show the kind of ads I can star in and produce.</p></div>
  <div class="grid" id="ai"></div>
 </section>
 
@@ -222,7 +214,7 @@ h1 *,h2 *,h3 *{font-family:inherit!important}
 
 <script>
 {
-const R={real:[0.7483, 0.5647, 0.7483, 0.6667, 0.6667, 0.6667, 0.7483, 0.7483, 0.5647, 0.7483, 0.6667, 0.5647, 0.6667],ai:[0.5625, 0.7583, 0.5625, 0.5625, 0.5625, 0.6669, 0.5581, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.7778, 0.6448, 0.5625, 0.5625, 1.25]};
+const R={real:[0.7483, 0.5647, 0.7483, 0.6667, 0.6667, 0.6667, 0.7483, 0.7483, 0.5647, 0.7483, 0.6667, 0.5647, 0.6667],ai:[0.5625, 0.7583, 0.5625, 0.5625, 0.5625, 0.6669, 0.5581, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.7778, 0.6448, 0.5625, 0.5625]};
 const G={real:R.real.map((_,i)=>`work/model/real/${String(i+1).padStart(2,'0')}.jpg`),
          ai:R.ai.map((_,i)=>`work/model/ai/${String(i+1).padStart(2,'0')}.jpg`)};
 const GR=[['Headshots',0,5],['Half body',5,13]],SEPR=0.2;
