@@ -180,6 +180,17 @@ blockquote,q,.quote,.hang{display:block;text-indent:-.42em}
 
 /* footer copyright notice */
 footer .legal{flex-basis:100%;color:#8a8a8a;line-height:1.7;text-transform:none;letter-spacing:.02em}
+.intro .ov{display:none}
+@media(max-width:900px){
+ .intro .ph{height:auto!important;aspect-ratio:9/16}
+ .intro .ph img{object-position:center center}
+ .intro .tx>.k,.intro .tx>h1,.intro .tx>.role{display:none}
+ .intro .ov{display:block;position:absolute;left:0;right:0;bottom:0;padding:120px 22px 26px;background:linear-gradient(to top,rgba(0,0,0,.82) 0%,rgba(0,0,0,.74) 18%,rgba(0,0,0,.55) 40%,rgba(0,0,0,.3) 62%,rgba(0,0,0,.1) 82%,rgba(0,0,0,0) 100%);text-shadow:0 2px 14px rgba(0,0,0,.85),0 1px 3px rgba(0,0,0,.9)}
+ .intro .ov .k{font:500 10px Inter,sans-serif;letter-spacing:.3em;text-transform:uppercase;color:#d8d8d8}
+ .intro .ov .nm{font:600 clamp(1.6rem,8vw,2.2rem) Inter,sans-serif;letter-spacing:.24em;text-transform:uppercase;margin:.6rem 0 .5rem;white-space:nowrap}
+ .intro .ov .role{font:400 11px Inter,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#e6e6e6;white-space:nowrap}
+ .intro .tx{padding-top:18px}
+}
 </style>
 </head>
 <body>
@@ -192,18 +203,18 @@ footer .legal{flex-basis:100%;color:#8a8a8a;line-height:1.7;text-transform:none;
 </header>
 
 <div class="intro" id="top">
- <div class="ph"><img src="work/model/ai/38.jpg" alt="Jimmy Render portrait"></div>
+ <div class="ph"><img src="work/model/ai/38.jpg" alt="Jimmy Render portrait"><div class="ov" aria-hidden="true"><div class="k">Model &amp; Actor</div><div class="nm">Jimmy Render</div><div class="role">Ads &middot; Campaigns &middot; Short films &middot; Content</div></div></div>
  <div class="tx">
   <div class="k">Model &amp; Actor</div>
   <h1>Jimmy Render</h1>
-  <div class="role">Ads &middot; Campaigns &middot; Short film &middot; Content</div>
+  <div class="role">Ads &middot; Campaigns &middot; Short films &middot; Content</div>
   <div class="stats">
    <div><span>Name</span><span>Ahmed Gamal</span></div>
    <div><span>Based in</span><span>Cairo, Egypt</span></div>
    <div><span>Age</span><span>25</span></div>
    <!-- TODO: add height when Jimmy confirms it
    <div><span>Height</span><span>— cm</span></div> -->
-   <div><span>Hair</span><span>Dark brown, curly</span></div>
+   <div><span>Hair</span><span>Black, curly</span></div>
    <div><span>Eyes</span><span>Dark brown</span></div>
    <div><span>Availability</span><span>Open to work &amp; travel</span></div>
   </div>
@@ -236,7 +247,8 @@ footer .legal{flex-basis:100%;color:#8a8a8a;line-height:1.7;text-transform:none;
 const R={real:[0.7483, 0.5647, 0.7483, 0.6667, 0.6667, 0.6667, 0.7483, 0.7483, 0.5647, 0.7483, 0.6667, 0.5647, 0.6667],ai:[0.5625, 0.7583, 0.5625, 0.5625, 0.5625, 0.6669, 0.5581, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.7778, 0.6448, 0.5625, 0.5625]};
 const G={real:R.real.map((_,i)=>`work/model/real/${String(i+1).padStart(2,'0')}.jpg`),
          ai:R.ai.map((_,i)=>`work/model/ai/${String(i+1).padStart(2,'0')}.jpg`)};
-const GR=[['Headshots',0,5],['Half body',5,13]],SEPR=0.2;
+const KEEP=R.real.map((_,i)=>i).filter(i=>i!==4&&i!==6);G.real=KEEP.map(i=>G.real[i]);R.real=KEEP.map(i=>R.real[i]);
+const GR=[['Headshots',0,4],['Half body',4,11]],SEPR=0.2;
 R.mix=[];const SEP=[];let mixHTML='';
 GR.forEach(([lab,a,b])=>{R.mix.push(SEPR);SEP.push(1);mixHTML+=`<div class="sep"><span>${lab}</span></div>`;
  for(let i=a;i<b;i++){R.mix.push(R.real[i]);SEP.push(0);mixHTML+=`<img src="${G.real[i]}" alt="Jimmy Render digital, AI-enhanced" loading="lazy" data-g="real" data-i="${i}">`}});
