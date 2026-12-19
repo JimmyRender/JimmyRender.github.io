@@ -215,6 +215,19 @@ footer .legal{flex-basis:100%;color:#8a8a8a;line-height:1.7;text-transform:none;
  .intro .hint.gone{opacity:0;pointer-events:none}
 }
 @keyframes hintb{0%,100%{transform:translateY(0)}50%{transform:translateY(7px)}}
+/* phones: photo + info table side by side, name under the photo */
+@media(max-width:900px){
+ .intro{grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;grid-template-rows:auto 1fr auto auto auto auto;column-gap:16px!important;row-gap:0!important;
+   grid-template-areas:"ph st" "ph ln" "k k" "h1 h1" "ro ro" "hint hint"}
+ .intro .tx{display:contents}
+ .intro .ph{grid-area:ph}
+ .intro .stats{grid-area:st;margin:0!important;align-self:start}
+ .intro .links{grid-area:ln;align-self:end;flex-direction:column;align-items:flex-start;gap:.8rem}
+ .intro .tx>.k{grid-area:k;margin-top:16px}
+ .intro h1{grid-area:h1;font-size:clamp(1.3rem,6.4vw,1.8rem);letter-spacing:.24em;margin:.35rem 0 .3rem;white-space:nowrap}
+ .intro .tx>.role{grid-area:ro;font-size:10px}
+ .intro .hint{grid-area:hint;padding-top:22px!important}
+}
 </style>
 </head>
 <body>
