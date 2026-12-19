@@ -52,5 +52,10 @@ Disallow: /
 User-agent: img2dataset
 Disallow: /
 
+# Keep client work out of Google's thumbnail/image picks,
+# so the search result shows Jimmy's own photo.
+User-agent: Googlebot-Image
+Disallow: /work/
+
 User-agent: *
 Allow: /
