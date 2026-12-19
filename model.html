@@ -191,6 +191,29 @@ footer .legal{flex-basis:100%;color:#8a8a8a;line-height:1.7;text-transform:none;
  .intro .ov .role{font:400 11px Inter,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#e6e6e6;white-space:nowrap}
  .intro .tx{padding-top:18px}
 }
+
+/* phones: photo + info side by side, all on the first screen */
+.intro .hint{display:none}
+@media(max-width:900px){
+ .intro{grid-template-columns:minmax(0,.8fr) minmax(0,1fr)!important;gap:16px!important;padding:76px 18px 12px!important;align-items:stretch}
+ .intro .ph{aspect-ratio:auto!important;height:auto!important;min-height:0}
+ .intro .ph img{position:absolute;inset:0;object-position:100% 30%!important}
+ .intro .ov{display:none!important}
+ .intro .tx{padding:0!important;justify-content:flex-start}
+ .intro .tx>.k,.intro .tx>h1,.intro .tx>.role{display:block!important}
+ .intro .tx>.k{font-size:9px;letter-spacing:.24em}
+ .intro h1{font-size:clamp(1.05rem,5vw,1.5rem);letter-spacing:.18em;margin:.45rem 0 .35rem;line-height:1.25}
+ .intro .role{font-size:9.5px;letter-spacing:.1em;line-height:1.5}
+ .stats{margin:.9rem 0 1rem}
+ .stats div{flex-direction:column;gap:1px;padding:.45rem 0;font-size:12px;line-height:1.3}
+ .stats span:first-child{font-size:9px;letter-spacing:.18em}
+ .links{gap:.6rem 1.1rem}
+ .links a{font-size:9.5px;letter-spacing:.14em}
+ .intro .hint{grid-column:1/-1;display:flex;flex-direction:column;align-items:center;gap:4px;padding-top:10px;font:500 10px Inter,sans-serif;letter-spacing:.24em;text-transform:uppercase;color:#bdbdbd;transition:opacity .4s}
+ .intro .hint svg{width:22px;height:22px;color:var(--red);animation:hintb 1.6s ease-in-out infinite}
+ .intro .hint.gone{opacity:0;pointer-events:none}
+}
+@keyframes hintb{0%,100%{transform:translateY(0)}50%{transform:translateY(7px)}}
 </style>
 </head>
 <body>
@@ -219,6 +242,7 @@ footer .legal{flex-basis:100%;color:#8a8a8a;line-height:1.7;text-transform:none;
   </div>
   <div class="links"><a href="#digitals">View digitals</a><a class="red" href="https://wa.me/201004113127" target="_blank" rel="noopener">Book via WhatsApp</a></div>
  </div>
+ <a class="hint" href="#digitals">Scroll down to view the rest<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></a>
 </div>
 
 <section id="digitals">
@@ -319,5 +343,6 @@ const sweep=()=>{document.querySelectorAll('img:not(.ld)').forEach(i=>{if(i.comp
 sweep();document.addEventListener('DOMContentLoaded',sweep);addEventListener('load',sweep);
 new MutationObserver(()=>sweep()).observe(document.documentElement,{childList:true,subtree:true});})();
 </script>
+<script>(function(){var h=document.querySelector(".intro .hint");if(!h)return;addEventListener("scroll",function(){h.classList.toggle("gone",scrollY>60)},{passive:true})})();</script>
 </body>
 </html>
