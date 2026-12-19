@@ -196,16 +196,17 @@ footer .legal{flex-basis:100%;color:#8a8a8a;line-height:1.7;text-transform:none;
 .intro .hint{display:none}
 @media(max-width:900px){
  .intro{grid-template-columns:minmax(0,.8fr) minmax(0,1fr)!important;gap:16px!important;padding:76px 18px 12px!important;align-items:stretch}
- .intro .ph{aspect-ratio:auto!important;height:auto!important;min-height:0}
- .intro .ph img{position:absolute;inset:0;object-position:100% 30%!important}
+ .intro{align-items:start!important}
+ .intro .ph{aspect-ratio:9/16!important;height:auto!important;align-self:start}
+ .intro .ph img{position:absolute;inset:0;object-fit:contain!important;object-position:center!important}
  .intro .ov{display:none!important}
  .intro .tx{padding:0!important;justify-content:flex-start}
  .intro .tx>.k,.intro .tx>h1,.intro .tx>.role{display:block!important}
  .intro .tx>.k{font-size:9px;letter-spacing:.24em}
  .intro h1{font-size:clamp(1.05rem,5vw,1.5rem);letter-spacing:.18em;margin:.45rem 0 .35rem;line-height:1.25}
  .intro .role{font-size:9.5px;letter-spacing:.1em;line-height:1.5}
- .stats{margin:.9rem 0 1rem}
- .stats div{flex-direction:column;gap:1px;padding:.45rem 0;font-size:12px;line-height:1.3}
+ .stats{margin:.7rem 0 .8rem}
+ .stats div{flex-direction:column;gap:0;padding:.32rem 0;font-size:12px;line-height:1.3}
  .stats span:first-child{font-size:9px;letter-spacing:.18em}
  .links{gap:.6rem 1.1rem}
  .links a{font-size:9.5px;letter-spacing:.14em}
